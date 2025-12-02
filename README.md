@@ -18,30 +18,137 @@ The implementation was forked from the [SafeteeWoW/LibDeflate](https://github.co
 
 ## Content
 
-### Deflate Functions
+- Deflate Functions
+  - [`compressDeflate`](#compressdeflate)
+  - [`decompressDeflate`](#decompressdeflate)
+  - [`compressDeflateWithDict`](#compressdeflatewithdict)
+  - [`decompressDeflateWithDict`](#decompressdeflatewithdict)
+- Zlib Functions
+  - [`compressZlib`](#compresszlib)
+  - [`decompressZlib`](#decompresszlib)
+  - [`compressZlibWithDict`](#compresszlibwithdict)
+  - [`decompressZlibWithDict`](#decompresszlibwithdict)
+- Utility Functions
+  - [`calculateAdler32`](#calculateadler32)
+  - [`createDictionary`](#createdictionary)
+- Types
+  - [`CompressionConfig`](#compressionconfig)
+  - [`CompressionStrategy`](#compressionstrategy)
+  - [`Dictionary`](#dictionary)
 
-- `compressDeflate`: compresses a string using the deflate format
-- `decompressDeflate`: decompresses a deflate-compressed string
-- `compressDeflateWithDict`: compresses a string using deflate with a custom dictionary
-- `decompressDeflateWithDict`: decompresses a deflate-compressed string using a custom dictionary
+### `compressDeflate`
 
-### Zlib Functions
+```luau
+compressDeflate(str: string, configs: CompressionConfig?): (string?, number)
+```
 
-- `compressZlib`: compresses a string using the zlib format
-- `decompressZlib`: decompresses a zlib-compressed string
-- `compressZlibWithDict`: compresses a string using zlib with a custom dictionary
-- `decompressZlibWithDict`: decompresses a zlib-compressed string using a custom dictionary
+Compresses a string using the deflate format.
 
-### Utility Functions
+### `decompressDeflate`
 
-- `calculateAdler32`: calculates the Adler-32 checksum of a string
-- `createDictionary`: creates a compression dictionary from sample data
+```luau
+decompressDeflate(str: string): (string?, number?)
+```
+
+Decompresses a deflate-compressed string.
+
+### `compressDeflateWithDict`
+
+```luau
+compressDeflateWithDict(str: string, dictionary: Dictionary, configs: CompressionConfig?): (string?, number)
+```
+
+Compresses a string using deflate with a custom dictionary.
+
+### `decompressDeflateWithDict`
+
+```luau
+decompressDeflateWithDict(str: string, dictionary: Dictionary): (string?, number?)
+```
+
+Decompresses a deflate-compressed string using a custom dictionary.
+
+### `compressZlib`
+
+```luau
+compressZlib(str: string, configs: CompressionConfig?): (string?, number)
+```
+
+Compresses a string using the zlib format.
+
+### `decompressZlib`
+
+```luau
+decompressZlib(str: string): (string?, number?)
+```
+
+Decompresses a zlib-compressed string.
+
+### `compressZlibWithDict`
+
+```luau
+compressZlibWithDict(str: string, dictionary: Dictionary, configs: CompressionConfig?): (string?, number)
+```
+
+Compresses a string using zlib with a custom dictionary.
+
+### `decompressZlibWithDict`
+
+```luau
+decompressZlibWithDict(str: string, dictionary: Dictionary): (string?, number?)
+```
+
+Decompresses a zlib-compressed string using a custom dictionary.
+
+### `calculateAdler32`
+
+```luau
+calculateAdler32(str: string): number
+```
+
+Calculates the Adler-32 checksum of a string.
+
+### `createDictionary`
+
+```luau
+createDictionary(str: string, strlen: number, adler32: number): Dictionary
+```
+
+Creates a compression dictionary from sample data.
 
 ### Types
 
-- `CompressionConfig`: configuration options for compression
-- `CompressionStrategy`: compression strategy enumeration
-- `Dictionary`: dictionary type for custom compression dictionaries
+#### `CompressionConfig`
+
+```luau
+type CompressionConfig = {
+    level: number,        -- Compression level from 0 to 9
+    strategy: CompressionStrategy,
+}
+```
+
+Configuration options for compression.
+
+#### `CompressionStrategy`
+
+```luau
+type CompressionStrategy = 'fixed' | 'dynamic' | 'huffman_only'
+```
+
+Compression strategy enumeration.
+
+#### `Dictionary`
+
+```luau
+type Dictionary = {
+    adler32: number,
+    hash_tables: { [number]: { number } },
+    string_table: { number },
+    strlen: number,
+}
+```
+
+Dictionary type for custom compression dictionaries.
 
 ## Installation
 
